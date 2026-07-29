@@ -346,14 +346,16 @@ function ns.UnmaskItemButton(btn)
 end
 
 -- An item-level label's color by the Bags settings: the custom color, else the
--- upgrade track's, else the crafted track's, else the quality's. The bank's
--- slots and the offline bags and banks paint through it.
+-- upgrade track's (unless "ignore track color" is on), else the crafted
+-- track's, else the quality's. The bank's slots and the offline bags and banks
+-- paint through it.
 function ns.ItemLevelColor(link, quality)
     local p = BP()
     local color = p.itemlevelUseCustomColor and p.itemlevelCustomColor
     if not color and link and EUI.GetUpgradeTrack then
         local rank, trackColor = EUI.GetUpgradeTrack(link)
-        color = rank and rank ~= "" and trackColor or EUI.GetCraftedTrackColor(link)
+        color = not p.itemlevelIgnoreTrackColor and rank and rank ~= "" and trackColor
+            or EUI.GetCraftedTrackColor(link)
     end
     if color then return color.r, color.g, color.b end
     local r, g, b = C_Item.GetItemQualityColor(quality)

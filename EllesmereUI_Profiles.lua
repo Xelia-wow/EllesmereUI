@@ -2316,6 +2316,7 @@ do
         "showEnchants", "showPvpItemLevel", "charSheetSocketPanel", "charSheetSeasonPanel", "charSheetSeasonVault",
         "charSheetHideSlotFlyoutArrows", "charSheetForeverTabs",
         "charSheetIconZoom", "charSheetEnchantNames", "charSheetEnchantSize",
+        "charSheetItemLevelIgnoreTrack",
         "flyoutItemLevels", "flyoutItemStats", "charSheetItemStats",
         "flyoutItemStatsTertiary", "charSheetItemStatsTertiary", "charSheetSocketPanelStats",
         "showCharSheetDurability", "charSheetDurabilityLocation",
