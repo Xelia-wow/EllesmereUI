@@ -1917,25 +1917,25 @@ initFrame:SetScript("OnEvent", function(self)
                 rgn._control = cbDD
                 rgn._lastInline = nil
                 EllesmereUI.RegisterWidgetRefresh(cbDDRefresh)
-
-                -- Inline cog: color-by-rarity override for the item level text
-                -- (gated by Item Level being checked in Item Details).
-                EllesmereUI.BuildInlineCog(rgn, {
-                    disabled = function() return EllesmereUIDB and EllesmereUIDB.showItemLevel == false end,
-                    disabledTooltip = "Item Level",
-                    title = "Item Level Options",
-                    rows = {
-                        { type="toggle", label="Color by Rarity",
-                          tooltip="Always color the item level by item rarity instead of its upgrade track.",
-                          get=function() return EllesmereUIDB and EllesmereUIDB.charSheetItemLevelIgnoreTrack or false end,
-                          set=function(v)
-                              if not EllesmereUIDB then EllesmereUIDB = {} end
-                              EllesmereUIDB.charSheetItemLevelIgnoreTrack = v
-                              if EllesmereUI._refreshCharSheetSlotLabels then EllesmereUI._refreshCharSheetSlotLabels() end
-                          end },
-                    },
-                })
             end
+            -- Inline cog: color-by-rarity override for the item level text
+            -- (gated by Item Level being checked in Item Details). Outside the
+            -- _prebuilding guard so the search index registers its rows.
+            EllesmereUI.BuildInlineCog(coreRow1._rightRegion, {
+                disabled = function() return EllesmereUIDB and EllesmereUIDB.showItemLevel == false end,
+                disabledTooltip = "Item Level",
+                title = "Item Level Options",
+                rows = {
+                    { type="toggle", label="Color by Rarity",
+                      tooltip="Always color the item level by item rarity instead of its upgrade track.",
+                      get=function() return EllesmereUIDB and EllesmereUIDB.charSheetItemLevelIgnoreTrack or false end,
+                      set=function(v)
+                          if not EllesmereUIDB then EllesmereUIDB = {} end
+                          EllesmereUIDB.charSheetItemLevelIgnoreTrack = v
+                          if EllesmereUI._refreshCharSheetSlotLabels then EllesmereUI._refreshCharSheetSlotLabels() end
+                      end },
+                },
+            })
             AttachDisabledOverlay(coreRow1)
 
             -- Socket Panel | Icon Zoom (greyed under Blizz Default). Both
